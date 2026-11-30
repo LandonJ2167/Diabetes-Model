@@ -1,25 +1,40 @@
+import { FIELD_TRANSFORMS, DERIVED, DROP } from "./transforms";
+
 const toNumber = (v) => (v === undefined || v === "" ? null : Number(v));
 
 export function buildPayload(sections, allAnswers) {
-  const payload = {};
-
+  // Step 0: flatten raw answers with a fixed set of keys (null = unanswered)
+  const raw = {};
   for (const { name, questions } of sections) {
     const a = allAnswers[name] ?? {};
-
     for (const q of questions) {
       switch (q.qtype) {
         case "numeric":
-          payload[q.id] = toNumber(a[q.id]);
+          raw[q.id] = toNumber(a[q.id]);
           break;
         case "numeric_unit":
-          payload[q.id + "Q"] = toNumber(a[q.id + "Q"]);
-          payload[q.id + "U"] = a[q.id + "U"] || null;
+          raw[q.id + "Q"] = toNumber(a[q.id + "Q"]);
+          raw[q.id + "U"] = a[q.id + "U"] || null; // "D" | "W" | "M" | "Y"
           break;
-        case "multiselect": // single-choice, stored as a string
-          payload[q.id] = a[q.id] ?? null;
+        case "multiselect":
+          raw[q.id] = a[q.id] ?? null; // 1, 2, 3, ...
           break;
       }
     }
   }
+
+  // Step 1: per-field recalculation / reclassification
+  const payload = {};
+  for (const [key, value] of Object.entries(raw)) {
+    const fn = FIELD_TRANSFORMS[key];
+    payload[key] = fn ? fn(value, raw) : value;
+  }
+
+  // Step 2: derived features
+  for (const derive of DERIVED) Object.assign(payload, derive(payload, raw));
+
+  // Step 3: drop what the model shouldn't see
+  for (const key of DROP) delete payload[key];
+
   return payload;
 }
