@@ -25,7 +25,7 @@
   },
   {
     "id": "ALQ130",
-    "question": "During the past 12 months, on those days that you drank alcoholic beverages, on average, how many drinks did you have? (By a drink, I mean a 12 oz. beer, a 5 oz. glass of wine, or one and a half ounces of liquor.)",
+    "question": "During the past 12 months, on those days that you drank alcoholic beverages, on average, how many drinks did you have? (A 'drink' meaning a 12 oz. beer, a 5 oz. glass of wine, or one and a half ounces of liquor.)",
     "qtype": "numeric",
     "answers": "numeric"
   }

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import QuestionsForm from "./QuestionsForm";
-import { buildPayload } from "./buildPayload";
+import QuestionsForm from "./components/QuestionsForm";
+import { buildPayload } from "./components/buildPayload";
 import alcoholUse from "../public/ALQ_L.json"
 import bloodPressure from "../public/BPQ_L.json";
 import dietNutrition from "../public/DBQ_L.json";
@@ -12,12 +12,12 @@ import physicalActivity from "../public/PAQ_L.json";
 import weightHistory from "../public/WHQ_L.json";
 
 const SECTIONS = [
+  { name: "diabeties", title: "Demographics", questions: diabeties },
+  { name: "income", title: "Income", questions: income },
   { name: "alcoholUse", title: "Alcohol Use", questions: alcoholUse },
   { name: "bloodPressure", title:"Blood Pressure & Cholesterol", questions: bloodPressure },
   { name: "dietNutrition", title:"Diet Behavior & Nutrition", questions: dietNutrition },
-  { name: "diabeties", title: "Demographics", questions: diabeties },
   { name: "foodSecurity", title: "Food Security", questions: foodSecurity },
-  { name: "income", title: "Income", questions: income },
   { name: "occupation", title: "Occupation", questions: occupation },
   { name: "physicalActivity", title: "Physical Activity", questions: physicalActivity },
   { name: "weightHistory", title: "Weight History", questions: weightHistory }

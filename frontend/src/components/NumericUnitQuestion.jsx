@@ -17,7 +17,7 @@ export default function NumericUnitQuestion({ question, answers, setAnswer }) {
       >
         <option value="" disabled>Select…</option>
         {question.answers.map((unit) => (
-          <option key={unit} value={unit}>{unit}</option>
+          <option key={unit} value={unit[0]}>{unit}</option>
         ))}
       </select>
     </fieldset>
