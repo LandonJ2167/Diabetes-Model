@@ -9,7 +9,13 @@ const QUESTION_COMPONENTS = {
   multiselect: MultiselectQuestion,
 };
 
-export default function QuestionsForm({ questions, initialAnswers = {}, onSubmit }) {
+export default function QuestionsForm({
+  questions,
+  initialAnswers = {},
+  onSubmit,
+  onBack,          // omit on the first section to hide the Back button
+  submitLabel = "Next",
+}) {
   const [answers, setAnswers] = useState(initialAnswers);
 
   const setAnswer = (id, value) =>
@@ -29,15 +35,13 @@ export default function QuestionsForm({ questions, initialAnswers = {}, onSubmit
           return null;
         }
         return (
-          <Component
-            key={q.id}
-            question={q}
-            answers={answers}
-            setAnswer={setAnswer}
-          />
+          <Component key={q.id} question={q} answers={answers} setAnswer={setAnswer} />
         );
       })}
-      <button type="submit">Next</button>
+      {onBack && (
+        <button type="button" onClick={() => onBack(answers)}>Back</button>
+      )}
+      <button type="submit">{submitLabel}</button>
     </form>
   );
 }

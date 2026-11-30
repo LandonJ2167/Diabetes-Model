@@ -1,91 +1,90 @@
 import { useState } from "react";
-import "./App.css";
+import QuestionsForm from "./QuestionsForm";
+import { buildPayload } from "./buildPayload";
+import alcoholUse from "../public/ALQ_L.json"
+import bloodPressure from "../public/BPQ_L.json";
+import dietNutrition from "../public/DBQ_L.json";
+import diabeties from "../public/DIQ_L.json";
+import foodSecurity from "../public/FSQ_L.json";
+import income from "../public/INQ_L.json";
+import occupation from "../public/OCO_L.json";
+import physicalActivity from "../public/PAQ_L.json";
+import weightHistory from "../public/WHQ_L.json";
 
-function App() {
-  // Form Pages
-  const [page, setPage] = useState(0);
+const SECTIONS = [
+  { name: "alcoholUse", title: "Alcohol Use", questions: alcoholUse },
+  { name: "bloodPressure", title:"Blood Pressure & Cholesterol", questions: bloodPressure },
+  { name: "dietNutrition", title:"Diet Behavior & Nutrition", questions: dietNutrition },
+  { name: "diabeties", title: "Demographics", questions: diabeties },
+  { name: "foodSecurity", title: "Food Security", questions: foodSecurity },
+  { name: "income", title: "Income", questions: income },
+  { name: "occupation", title: "Occupation", questions: occupation },
+  { name: "physicalActivity", title: "Physical Activity", questions: physicalActivity },
+  { name: "weightHistory", title: "Weight History", questions: weightHistory }
+];
 
-  // Store answers
-  const [formData, setFormData] = useState({
-    value1: "",
-    value2: "",
-  });
+export default function App() {
+  const [step, setStep] = useState(0);
+  const [allAnswers, setAllAnswers] = useState({}); // { sectionName: { id: value } }
+  const [status, setStatus] = useState("idle");     // idle | submitting | done | error
+  const [result, setResult] = useState(null);
 
-  // Update answers from input forms
-  function handleChange(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  }
+  const section = SECTIONS[step];
+  const isLast = step === SECTIONS.length - 1;
 
-  // Next page
-  function nextPage() {
-    setPage(page + 1);
-  }
+  const saveSection = (answers) => {
+    const updated = { ...allAnswers, [section.name]: answers };
+    setAllAnswers(updated);
+    return updated;
+  };
 
-  // Previous page
-  function previousPage() {
-    setPage(page - 1);
+  const handleSubmit = async (answers) => {
+    const updated = saveSection(answers);
+    if (!isLast) {
+      setStep(step + 1);
+      return;
+    }
+
+    // Final section: build the model input and send it off
+    const payload = buildPayload(SECTIONS, updated);
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setResult(await res.json());
+      setStatus("done");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
+  };
+
+  const handleBack = (answers) => {
+    saveSection(answers);
+    setStep(step - 1);
+  };
+
+  if (status === "done") {
+    return <pre>{JSON.stringify(result, null, 2)}</pre>;
   }
 
   return (
-    <div className="app">
-      <header className="navbar">
-        <h2>Diabetes Predictor</h2>
-
-        <nav>
-          <a href="#home">Home</a>
-        </nav>
-      </header>
-
-      <main id="home" className="main-content">
-        <h1>Diabetes Prediction</h1>
-
-        <div className="form-container">
-
-          {/* First Form To Display */}
-          {/* Can change form info and info up to to save and then add more forms for whatever needs to be prompted */}
-          {page === 0 && (
-            <div>
-              <h2>Page Title</h2>
-
-              <label>Input 1</label>
-              <input
-                type="number"
-                name="value1"
-                value={formData.value1}
-                onChange={handleChange}
-              />
-
-              <label>Input 2</label>
-              <input
-                type="number"
-                name="value2"
-                value={formData.value2}
-                onChange={handleChange}
-              />
-
-              <button onClick={nextPage}>Next</button>
-            </div>
-          )}
-
-          
-      
-
-
-
-
-
-
-
-
-        
-
-        </div>
-      </main>
+    <div>
+      <h2>{section.title} ({step + 1} of {SECTIONS.length})</h2>
+      <QuestionsForm
+        key={section.name}
+        questions={section.questions}
+        initialAnswers={allAnswers[section.name]}
+        onSubmit={handleSubmit}
+        onBack={step > 0 ? handleBack : undefined}
+        submitLabel={isLast ? "Submit" : "Next"}
+      />
+      {status === "submitting" && <p>Submitting…</p>}
+      {status === "error" && <p>Something went wrong. Please try again.</p>}
     </div>
   );
 }
-
-export default App;
