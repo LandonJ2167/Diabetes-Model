@@ -13,7 +13,7 @@ export default function QuestionsForm({
   questions,
   initialAnswers = {},
   onSubmit,
-  onBack,          // omit on the first section to hide the Back button
+  onBack, // omit on the first section to hide the Back button
   submitLabel = "Next",
 }) {
   const [answers, setAnswers] = useState(initialAnswers);
@@ -35,13 +35,19 @@ export default function QuestionsForm({
           return null;
         }
         return (
-          <Component key={q.id} question={q} answers={answers} setAnswer={setAnswer} />
+          <div className="question" key={q.id}>
+            <Component question={q} answers={answers} setAnswer={setAnswer} />
+          </div>
         );
       })}
-      {onBack && (
-        <button type="button" onClick={() => onBack(answers)}>Back</button>
-      )}
-      <button type="submit">{submitLabel}</button>
+      <div className="form-actions">
+        {onBack && (
+          <button type="button" onClick={() => onBack(answers)}>
+            Back
+          </button>
+        )}
+        <button type="submit">{submitLabel}</button>
+      </div>
     </form>
   );
 }
