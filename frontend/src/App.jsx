@@ -4,7 +4,7 @@ import { buildPayload } from "./components/buildPayload";
 import alcoholUse from "../public/ALQ_L.json"
 import bloodPressure from "../public/BPQ_L.json";
 import dietNutrition from "../public/DBQ_L.json";
-import diabeties from "../public/DIQ_L.json";
+import demographics from "../public/DEMO_L.json";
 import foodSecurity from "../public/FSQ_L.json";
 import income from "../public/INQ_L.json";
 import occupation from "../public/OCO_L.json";
@@ -12,7 +12,7 @@ import physicalActivity from "../public/PAQ_L.json";
 import weightHistory from "../public/WHQ_L.json";
 
 const SECTIONS = [
-  { name: "diabeties", title: "Demographics", questions: diabeties },
+  { name: "demographics", title: "Demographics", questions: demographics },
   { name: "income", title: "Income", questions: income },
   { name: "alcoholUse", title: "Alcohol Use", questions: alcoholUse },
   { name: "bloodPressure", title:"Blood Pressure & Cholesterol", questions: bloodPressure },

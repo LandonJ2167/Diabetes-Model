@@ -6,7 +6,7 @@ export function buildPayload(sections, allAnswers) {
   // Step 0: flatten raw answers with a fixed set of keys (null = unanswered)
   const raw = {};
   for (const { name, questions } of sections) {
-    const a = allAnswers[name] ?? {};
+    const a = effectiveAnswers(questions, allAnswers[name] ?? {});
     for (const q of questions) {
       switch (q.qtype) {
         case "numeric":
