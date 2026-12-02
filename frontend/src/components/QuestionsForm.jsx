@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isVisible, effectiveAnswers } from "./visibility";
 import NumericQuestion from "./NumericQuestion";
 import NumericUnitQuestion from "./NumericUnitQuestion";
 import MultiselectQuestion from "./MultiselectQuestion";
@@ -8,6 +9,8 @@ const QUESTION_COMPONENTS = {
   numeric_unit: NumericUnitQuestion,
   multiselect: MultiselectQuestion,
 };
+
+
 
 export default function QuestionsForm({
   questions,
@@ -25,10 +28,11 @@ export default function QuestionsForm({
     e.preventDefault();
     onSubmit?.(answers);
   };
+  const live = effectiveAnswers(questions, answers);
 
   return (
     <form onSubmit={handleSubmit}>
-      {questions.map((q) => {
+      {questions.filter((q) => isVisible(q, live)).map((q) => {
         const Component = QUESTION_COMPONENTS[q.qtype];
         if (!Component) {
           console.warn(`Unknown qtype "${q.qtype}" for question ${q.id}`);

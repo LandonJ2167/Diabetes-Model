@@ -20,7 +20,8 @@
     "id": "OCQ210",
     "question": "Do you usually work 35 or more hours per week at in total at all jobs or businesses?",
     "qtype": "multiselect",
-    "answers": ["Yes", "No"]
+    "answers": ["Yes", "No"],
+    "showIf": { "id": "OCQ180", "lte": 34 }
   },
   {
     "id": "OCQ215",
