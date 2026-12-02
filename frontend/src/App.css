@@ -1,92 +1,123 @@
-
-* {
-  box-sizing: border-box;
+:root {
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background: #12191f;
+  color: #e6edf1;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.6;
 }
 
-/* Navigation Bar */
-.navbar {
+h2 {
+  text-align: center;
+}
+
+.app {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Section border colors */
+[data-section="diabeties"] {
+  --section-color: #2f6fb5;
+}
+[data-section="income"] {
+  --section-color: #2e8b57;
+}
+[data-section="alcoholUse"] {
+  --section-color: #7a4fb0;
+}
+[data-section="bloodPressure"] {
+  --section-color: #c0392b;
+}
+[data-section="dietNutrition"] {
+  --section-color: #d9822b;
+}
+[data-section="foodSecurity"] {
+  --section-color: #1f8a8a;
+}
+[data-section="occupation"] {
+  --section-color: #4c5fb5;
+}
+[data-section="physicalActivity"] {
+  --section-color: #c2477f;
+}
+[data-section="weightHistory"] {
+  --section-color: #8a6a4a;
+}
+
+form {
+  background: #1b252c;
+  border: 2px solid var(--section-color, #3b4a54);
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+.question + .question {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #2c3a43;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend,
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 0.6rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid #3b4a54;
+  border-radius: 6px;
+}
+
+.form-actions {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 20px 40px;
-  background-color: #1e293b;
+  margin-top: 2rem;
 }
 
-.navbar h2 {
-  margin: 0;
-  font-size: 22px;
+.form-actions button[type="submit"] {
+  margin-left: auto;
 }
 
-.navbar nav {
-  display: flex;
-  gap: 30px;
-}
-
-.navbar a {
-  text-decoration: none;
-  color: #cbd5e1;
-}
-
-.navbar a:hover {
-  color: #60a5fa;
-}
-
-/* Main Content */
-.main-content {
-  text-align: center;
-  padding: 70px 20px;
-}
-
-.main-content h1 {
-  font-size: 36px;
-}
-
-/* Form */
-.form-container {
-  max-width: 550px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: #1e293b;
-  border-radius: 10px;
-  text-align: left;
-}
-
-.form-container h2 {
-  margin-top: 0;
-}
-
-.form-container label {
-  display: block;
-  margin: 20px 0 8px;
-}
-
-.form-container input,
-.form-container select {
-  width: 100%;
-  padding: 10px;
-  background-color: #0f172a;
-  color: white;
-  border: 1px solid #475569;
-  border-radius: 5px;
-}
-
-.form-container button {
-  margin: 25px 10px 0 0;
-  padding: 10px 25px;
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 5px;
+button {
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid #3b4a54;
+  border-radius: 6px;
+  background: #1b252c;
+  color: inherit;
   cursor: pointer;
 }
 
-.form-container button:hover {
-  background-color: #1d4ed8;
+button[type="submit"] {
+  background: #1f5f8b;
+  border-color: #1f5f8b;
+  color: #fff;
 }
