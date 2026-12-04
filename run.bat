@@ -6,7 +6,7 @@ set "BACKEND_DIR=%~dp0backend"
 set "FRONTEND_DIR=%~dp0frontend"
 set "CONDA_ACTIVATE=%USERPROFILE%\miniconda3\Scripts\activate.bat"
 set "CONDA_ENV=aiagents"
-set "BACKEND_PORT=8000"
+set "BACKEND_PORT=8765"
 REM --------------------------------
 
 REM Install frontend dependencies on the first run
