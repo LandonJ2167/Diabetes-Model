@@ -10,6 +10,7 @@ import income from "../public/INQ_L.json";
 import occupation from "../public/OCO_L.json";
 import physicalActivity from "../public/PAQ_L.json";
 import weightHistory from "../public/WHQ_L.json";
+import Results from "./components/results";
 
 import "./App.css";
 
@@ -81,6 +82,20 @@ export default function App() {
     saveSection(answers);
     setStep(step - 1);
   };
+
+  const restart = () => {
+  setAllAnswers({});
+  setStep(0);
+  setResult(null);
+  setStatus("idle");
+};
+
+
+  const review = () => setStatus("idle");   // returns to the last section; answers are preserved
+
+  if (status === "done") {
+    return <Results result={result} onReview={review} onRestart={restart} />;
+  }
 
   if (status === "done") {
     return <pre>{JSON.stringify(result, null, 2)}</pre>;

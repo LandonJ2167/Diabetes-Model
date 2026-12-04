@@ -14,7 +14,7 @@
   {
     "id": "WHD050",
     "question": "How much do you weigh, in pounds, one year ago?",
-    "qtype": "",
+    "qtype": "numeric",
     "answers": "numeric"
   },
   {

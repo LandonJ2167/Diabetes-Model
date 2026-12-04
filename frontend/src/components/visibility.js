@@ -38,5 +38,3 @@ const test = (cond, answers) => {
 };
 
 export const isVisible = (q, answers) => !q.showIf || test(q.showIf, answers);
-
-// effectiveAnswers is unchanged

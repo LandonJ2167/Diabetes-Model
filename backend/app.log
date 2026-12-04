@@ -1,0 +1,7 @@
+2026-12-02 11:02:53,393 - app - INFO - Model loaded successfully
+2026-12-02 13:09:09,069 - app - WARNING - Ignoring keys the model doesn't use: ['FSD102', 'FSD230', 'FSD92', 'MOD_MIN_WEEK', 'VIG_MIN_WEEK', 'WHD070']
+2026-12-02 13:09:09,893 - app - INFO - Prediction made (40 answers received)
+2026-12-02 13:09:30,662 - app - WARNING - Ignoring keys the model doesn't use: ['FSD102', 'FSD230', 'FSD92', 'MOD_MIN_WEEK', 'VIG_MIN_WEEK', 'WHD070']
+2026-12-02 13:09:30,713 - app - INFO - Prediction made (40 answers received)
+2026-12-02 13:11:13,938 - app - WARNING - Ignoring keys the model doesn't use: ['FSD102', 'FSD230', 'FSD92', 'MOD_MIN_WEEK', 'VIG_MIN_WEEK', 'WHD070']
+2026-12-02 13:11:13,996 - app - INFO - Prediction made (32 answers received)

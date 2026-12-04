@@ -13,7 +13,7 @@
   },
   {
     "id": "PAD810",
-    "question": "How often do you do moderate-intensity leisure-time physical activities? Vigorous-intensity activities cause large increases in breathing or heart rate.",
+    "question": "How often do you do vigorous-intensity leisure-time physical activities? Vigorous-intensity activities cause large increases in breathing or heart rate.",
     "qtype": "numeric_unit",
     "answers": ["Day", "Week", "Month", "Year"]
   },

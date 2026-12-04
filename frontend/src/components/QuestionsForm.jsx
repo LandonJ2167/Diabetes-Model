@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { isVisible, effectiveAnswers } from "./visibility";
 import NumericQuestion from "./NumericQuestion";
 import NumericUnitQuestion from "./NumericUnitQuestion";
 import MultiselectQuestion from "./MultiselectQuestion";
+import { isVisible, effectiveAnswers } from "./visibility";
 
 const QUESTION_COMPONENTS = {
   numeric: NumericQuestion,
@@ -10,13 +10,11 @@ const QUESTION_COMPONENTS = {
   multiselect: MultiselectQuestion,
 };
 
-
-
 export default function QuestionsForm({
   questions,
   initialAnswers = {},
   onSubmit,
-  onBack, // omit on the first section to hide the Back button
+  onBack,
   submitLabel = "Next",
 }) {
   const [answers, setAnswers] = useState(initialAnswers);
@@ -24,34 +22,31 @@ export default function QuestionsForm({
   const setAnswer = (id, value) =>
     setAnswers((prev) => ({ ...prev, [id]: value }));
 
+  // answers with everything hidden stripped out, then the questions that pass
+  const live = effectiveAnswers(questions, answers);
+  const visibleQuestions = questions.filter((q) => isVisible(q, live));
+
+  console.log("live:", live, "visible:", visibleQuestions.map((q) => q.id)); // remove once working
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit?.(answers);
+    onSubmit?.(answers); // buildPayload strips hidden answers again, so this is safe
   };
-  const live = effectiveAnswers(questions, answers);
 
   return (
     <form onSubmit={handleSubmit}>
-      {questions.filter((q) => isVisible(q, live)).map((q) => {
+      {visibleQuestions.map((q) => {
         const Component = QUESTION_COMPONENTS[q.qtype];
         if (!Component) {
           console.warn(`Unknown qtype "${q.qtype}" for question ${q.id}`);
           return null;
         }
         return (
-          <div className="question" key={q.id}>
-            <Component question={q} answers={answers} setAnswer={setAnswer} />
-          </div>
+          <Component key={q.id} question={q} answers={answers} setAnswer={setAnswer} />
         );
       })}
-      <div className="form-actions">
-        {onBack && (
-          <button type="button" onClick={() => onBack(answers)}>
-            Back
-          </button>
-        )}
-        <button type="submit">{submitLabel}</button>
-      </div>
+      {onBack && <button type="button" onClick={() => onBack(answers)}>Back</button>}
+      <button type="submit">{submitLabel}</button>
     </form>
   );
 }

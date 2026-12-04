@@ -1,9 +1,10 @@
+import { effectiveAnswers } from "./visibility";
 import { FIELD_TRANSFORMS, DERIVED, DROP } from "./transforms";
 
 const toNumber = (v) => (v === undefined || v === "" ? null : Number(v));
 
 export function buildPayload(sections, allAnswers) {
-  // Step 0: flatten raw answers with a fixed set of keys (null = unanswered)
+  // Step 0: flatten raw answers (hidden questions are stripped, so they become null)
   const raw = {};
   for (const { name, questions } of sections) {
     const a = effectiveAnswers(questions, allAnswers[name] ?? {});
@@ -14,10 +15,10 @@ export function buildPayload(sections, allAnswers) {
           break;
         case "numeric_unit":
           raw[q.id + "Q"] = toNumber(a[q.id + "Q"]);
-          raw[q.id + "U"] = a[q.id + "U"] || null; // "D" | "W" | "M" | "Y"
+          raw[q.id + "U"] = a[q.id + "U"] || null;
           break;
         case "multiselect":
-          raw[q.id] = a[q.id] ?? null; // 1, 2, 3, ...
+          raw[q.id] = a[q.id] ?? null;
           break;
       }
     }
